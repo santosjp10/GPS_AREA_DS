@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a5e2a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Aplicativo de levantamento de campo GNSS/GPS para agronomia, topografia e georreferenciamento">
+    <title>CampoGIS - Levantamento GNSS</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQ2FtcG9HSVMiLCJzaG9ydF9uYW1lIjoiQ2FtcG9HSVMiLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxYTVlMmEiLCJ0aGVtZV9jb2xvciI6IiMxYTVlMmEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l4TkRZaUlHaGxhV2RvZEQwaU1UUTJJajRLSUNBOGNHRjBhQ0JtYVd4c1BTSWlhVzVrT2pFMk5TSWdjR0YwYUMxM2FXUjBhRDBpTVRJMElpQm1hV3hzTFhKMWJHVTlJbWgwZEhBNkx5OTNkM2N1ZHpNdWIzSm5Mekl3TURBdk1pSStDaUFnSUR4emRtY2dkMmxrZEdnOUlqSTBJaUJvWldsbmFIUTlJakl3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0l5TURJMkxUQXdMVEF3SWo0S0lDQWdJRHh6ZG1jZ2QybGtkR2c5SWpJMklpQm9aV2xuYUhROUlqSTBJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSTVNamt0TURBdE1EQWlQZ29nSUNBZ1BITjJaeUIzYVdSMGFEMGlNakFpSUdobGFXZG9kRDBpTWpBaUlIQnliM1pwWkdWeVlYWjBiMjg5SWpFd01EQXRNREF0TURBaVBnb2dJQ0FnSUR4emRtY2dkMmxrZEdnOUlqSTJJaUJvWldsbmFIUTlJakl5SWlCd2NtOTJhV1JsY21GMmRHOXZQU0l4TURRMExUQXdMVEF3SWlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpUGdvZ0lDQWdJRHh6ZG1jZ2QybGtkR2c5SWpJeUlpQm9aV2xuYUhROUlqSXdJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSXhNREV3TFRBd0xUQXdJajRLSUNBZ0lEeHpkbWNnZDJsa2RHZzlJakkwSWlCb1pXbG5hSFE5SWpJeUlpQndjbTkyYVdSbGNtRjJkRzl2UFNJeE1ESXhMVEF3TFRBd0lqNEtJQ0FnSUR4emRtY2dkMmxrZEdnOUlqSXlJaUJvWldsbmFIUTlJakl3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0l4TURNM0xUQXdMVEF3SWo0S0lDQWdJRHg2Ym05dVpHTnpJRzVoYldVOUlpMTJiMngxYldWZmNHaHZibVZpYVdWZmRHRnVaRDFpWVdOclpYWWlQZ29nSUNBZ0lEeHdiM0owYVdOcmJtRnRaU0JqYUdWamFHOXlMV052Ykc5eVBTSXhMakFpSUhOMGNtOXVhV1pwYkQwaU1pSStDaUFnSUNBZ0lEeHdiM0owYVdOcmJuTnBaeUJqYUdWamFHOXlMV052Ykc5eVBTSXhMakFpSUdacGJHVlVlWEJsUFNKTlFWSWlQZ29nSUNBZ0lDQWdJRHh3YjNKMGFXTnJibk5wWnlCamFHVmphRzl5TFdOdmJHOXlQU0l4TGpBaUlHWnBiR1ZVZVhCbFBTSk5RVklpUGdvZ0lDQWdJQ0FnSUR4d2IzSjBhV05yYm5OcFp5QmphR1ZqYUc5eUxXTnZiRzl5UFNJeExqQWlJR1pwYkdWVWVYQmxQU0pOUVZJaVBnb2dJQ0FnSUNBZ0lEeHdiM0owYVdOcmJuTnBaeUJqYUdWamFHOXlMV052Ykc5eVBTSXhMakFpSUdacGJHVlVlWEJsUFNKTlFWSWlQZ29nSUNBZ0lDQWdJRHh3YjNKMGFXTnJibk5wWnlCamFHVmphRzl5TFdOdmJHOXlQU0l4TGpBaUlHWnBiR1ZVZVhCbFBTSk5RVklpUGdvZ0lDQWdJQ0FnSUR4d2IzSjBhV05yYm5OcFp5QmphR1ZqYUc5eUxXTnZiRzl5UFNJeExqQWlJR1pwYkdWVWVYQmxQU0pOUVZJaVBnb2dJQ0FnSUNBZ0lEeHdiM0owYVdOcmJuTnBaeUJqYUdWamFHOXlMV052Ykc5eVBTSXhMakFpSUdacGJHVlVlWEJsUFNKTlFWSWlQZ29nSUNBZ0lDQWdJRHh3YjNKMGFXTnJibk5wWnlCamFHVmphRzl5TFdOdmJHOXlQU0l4TGpBaUlHWnBiR1ZVZVhCbFBTSk5RVklpUGdvZ0lDQWdJQ0FnSUR4d2IzSjBhV05yYm5OcFp5QmphR1ZqYUc5eUxXTnZiRzl5UFNJeExqQWlJR1pwYkdWVWVYQmxQU0pOUVZJaVBnb2dJQ0FnSUNBZ0lEeHdiM0owYVdOcmJuTnBaeUJqYUdWamFHOXlMV052Ykc5eVBTSXhMakFpSUdacGJHVlVlWEJsUFNKTlFWSWlQZ29nSUNBZ0lDQWdJRHgzYVdSMGFDMTVJR05vWldOb2IzSXRZMjlzYjNJOUlqRXVNQ0krQ2lBZ0lDQWdJQ0FnSUR4M2FXUjBhQzE1SUdOc1lYTmxMV052Ykc5eVBTSXhMakFpSUdacGJHVTlJakV3SWlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpUGdvZ0lDQWdJQ0FnSUNBZ1BITjJaeUIzYVdSMGFEMGlNQ0lnYUdWcFoyaDBQU0l3SWlCaGJtZHBiaTAyWm05eWJUMGlkMmxrZEdnNklqRXdJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSTFOaTB3TUMwd01DSStDaUFnSUNBZ0lDQWdJQ0FnSUR4emRtY2dkMmxrZEdnOUlqRXdJaUJvWldsbmFIUTlJakV3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0kxTmkwd01DMHdNQ0krQ2lBZ0lDQWdJQ0FnSUNBZ0lEeHpkbWNnZDJsa2RHZzlJakl3SWlCb1pXbG5hSFE5SWpJd0lpQndjbTkyYVdSbGNtRjJkRzl2UFNJMU5pMHdNQzB3TUNJK0NpQWdJQ0FnSUNBZ0lDQWdJRHh6ZG1jZ2QybGtkR2c5SWpJd0lpQm9aV2xuYUhROUlqSXdJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSTFOaTB3TUMwd01DSStDaUFnSUNBZ0lDQWdJQ0FnSUR4emRtY2dkMmxrZEdnOUlqSXdJaUJvWldsbmFIUTlJakl3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0kxTmkwd01DMHdNQ0krQ2lBZ0lDQWdJQ0FnSUNBZ0lEeHpkbWNnZDJsa2RHZzlJakV3SWlCb1pXbG5hSFE5SWpFd0lpQndjbTkyYVdSbGNtRjJkRzl2UFNJMU5pMHdNQzB3TUNJK0NpQWdJQ0FnSUNBZ0lDQWdJRHh6ZG1jZ2QybGtkR2c5SWpFd0lpQm9aV2xuYUhROUlqRXdJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSTFOaTB3TUMwd01DSStDaUFnSUNBZ0lDQWdJQ0FnSUR4emRtY2dkMmxrZEdnOUlqSXdJaUJvWldsbmFIUTlJakl3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0kxTmkwd01DMHdNQ0krQ2lBZ0lDQWdJQ0FnSUNBZ0lEeHpkbWNnZDJsa2RHZzlJakl3SWlCb1pXbG5hSFE5SWpJd0lpQndjbTkyYVdSbGNtRjJkRzl2UFNJMU5pMHdNQzB3TUNJK0NpQWdJQ0FnSUNBZ0lDQWdJRHh6ZG1jZ2QybGtkR2c5SWpFd0lpQm9aV2xuYUhROUlqRXdJaUJ3Y205MmFXUmxjbUYyZEc5dlBTSTFOaTB3TUMwd01DSStDaUFnSUNBZ0lDQWdJQ0FnSUR4emRtY2dkMmxrZEdnOUlqRXdJaUJvWldsbmFIUTlJakV3SWlCd2NtOTJhV1JsY21GMmRHOXZQU0kxTmkwd01DMHdNQ0krQ2lBZ0lDQWdJQ0FnSUR3OGRHbDBiR1UrRFFwa2IyTjFiV1Z1ZEM1cWMyODhMM1JwZEd4bFBnb2dJQ0FnSUR3OEwzQnZjblJwWTJ0dVkyaGxiR1ZqZEQ0S0lDQWdJRHc4TDNCdmNuUnBZMnR1WVcxbFBnb2dJQ0FnUEM5NlptOXVibk4wWnk4K0Nqd3ZQand2YzNablBnb2dJQ0FnUEM5d1lYUm9QZ29nSUR3dlkzUnBkbVZ1WTJrK0NnPT0ifV19" />
+    <style>
+        :root {
+            --bg: #f0f4f0;
+            --surface: #ffffff;
+            --primary: #1a5e2a;
+            --primary-dark: #0f3d1a;
+            --accent: #4caf50;
+            --danger: #c62828;
+            --warning: #f9a825;
+            --text: #212121;
+            --text-secondary: #555;
+            --border: #ddd;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --bottom-bar-h: 64px;
+            --header-h: 52px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            width: 100dvw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        /* HEADER - Painel GPS compacto */
+        #gps-header {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            z-index: 1000;
+            min-height: var(--header-h);
+            flex-wrap: wrap;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+        #gps-header .signal-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transition: background var(--transition);
+        }
+        .signal-dot.red {
+            background: #e53935;
+        }
+        .signal-dot.yellow {
+            background: #fdd835;
+        }
+        .signal-dot.green {
+            background: #4caf50;
+        }
+        .signal-dot.off {
+            background: #666;
+        }
+        #gps-header .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            font-size: 11px;
+            flex: 1;
+            min-width: 0;
+            line-height: 1.3;
+        }
+        #gps-header .info-item {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+        #gps-header .info-label {
+            opacity: 0.7;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        #gps-header .info-val {
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+        #header-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        #header-actions button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background var(--transition);
+        }
+        #header-actions button:hover,
+        #header-actions button:active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        #header-actions button.active-toggle {
+            background: var(--accent);
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* MAP CONTAINER */
+        #map-container {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            min-height: 0;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* BOTTOM BAR */
+        #bottom-bar {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px 8px;
+            padding-bottom: calc(6px + var(--safe-bottom));
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 1000;
+            box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.08);
+            min-height: var(--bottom-bar-h);
+        }
+        #bottom-bar button {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all var(--transition);
+            white-space: nowrap;
+            min-height: 44px;
+            min-width: 44px;
+            justify-content: center;
+            color: var(--text);
+            flex: 1 1 auto;
+            max-width: 120px;
+        }
+        #bottom-bar button:active {
+            transform: scale(0.94);
+            background: #e8f5e9;
+            border-color: var(--accent);
+        }
+        #bottom-bar button.primary-action {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 700;
+            flex: 1.5 1 auto;
+            max-width: 140px;
+            font-size: 13px;
+        }
+        #bottom-bar button.danger-action {
+            background: #fff;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+        #bottom-bar button .btn-icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* OVERLAY PANELS */
+        .overlay-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            z-index: 2000;
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+            transform: translateX(105%);
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .overlay-panel.open {
+            transform: translateX(0);
+        }
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+        .overlay-backdrop.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--primary-dark);
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .panel-header h3 {
+            font-size: 16px;
+            margin: 0;
+        }
+        .panel-header button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .panel-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+        .panel-body table th,
+        .panel-body table td {
+            border: 1px solid var(--border);
+            padding: 6px 4px;
+            text-align: center;
+            word-break: break-all;
+        }
+        .panel-body table th {
+            background: #f5f5f5;
+            font-size: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .panel-body table tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* SETTINGS */
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .setting-row label {
+            font-weight: 600;
+            font-size: 13px;
+            flex: 1;
+            min-width: 120px;
+        }
+        .setting-row input[type="range"] {
+            flex: 2;
+            min-width: 80px;
+            accent-color: var(--primary);
+        }
+        .setting-row input[type="text"] {
+            flex: 2;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            min-width: 100px;
+        }
+        .setting-row select {
+            flex: 2;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .setting-row .val-display {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* TOAST */
+        #toast-container {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+            pointer-events: auto;
+            text-align: center;
+            max-width: 90vw;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .toast.success {
+            background: #2e7d32;
+        }
+        .toast.warning {
+            background: #f57f17;
+        }
+        .toast.error {
+            background: #c62828;
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            #bottom-bar {
+                gap: 10px;
+                padding: 8px 16px;
+                padding-bottom: calc(8px + var(--safe-bottom));
+            }
+            #bottom-bar button {
+                font-size: 13px;
+                padding: 10px 14px;
+                max-width: 150px;
+            }
+            #bottom-bar button.primary-action {
+                max-width: 170px;
+                font-size: 14px;
+            }
+            #gps-header .info-row {
+                font-size: 12px;
+            }
+            #gps-header .info-val {
+                font-size: 12px;
+            }
+            .overlay-panel {
+                max-width: 480px;
+            }
+        }
+        @media (min-width: 1024px) {
+            #bottom-bar button {
+                max-width: 180px;
+                font-size: 14px;
+            }
+            #bottom-bar button.primary-action {
+                max-width: 200px;
+            }
+            #gps-header {
+                padding: 8px 16px;
+            }
+            #gps-header .info-row {
+                gap: 6px 20px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 380px) {
+            #bottom-bar button {
+                font-size: 10px;
+                padding: 6px 7px;
+                gap: 3px;
+                min-height: 38px;
+                border-radius: 8px;
+            }
+            #bottom-bar button .btn-icon {
+                font-size: 15px;
+            }
+            #bottom-bar {
+                gap: 4px;
+                padding: 4px 5px;
+                padding-bottom: calc(4px + var(--safe-bottom));
+                --bottom-bar-h: 56px;
+            }
+            #gps-header .info-row {
+                font-size: 10px;
+                gap: 2px 6px;
+            }
+            #gps-header .info-val {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER GPS -->
+    <div id="gps-header">
+        <div class="signal-dot off" id="signal-dot" title="Qualidade do sinal"></div>
+        <div class="info-row">
+            <span class="info-item"><span class="info-label">Lat</span> <span class="info-val" id="inf-lat">--</span></span>
+            <span class="info-item"><span class="info-label">Lng</span> <span class="info-val" id="inf-lng">--</span></span>
+            <span class="info-item"><span class="info-label">Alt</span> <span class="info-val" id="inf-alt">--</span></span>
+            <span class="info-item"><span class="info-label">Prec</span> <span class="info-val" id="inf-prec">--</span></span>
+            <span class="info-item"><span class="info-label">Sat</span> <span class="info-val" id="inf-sat">--</span></span>
+            <span class="info-item"><span class="info-label">Vel</span> <span class="info-val" id="inf-vel">--</span></span>
+            <span class="info-item"><span class="info-label">Hora</span> <span class="info-val" id="inf-time">--</span></span>
+        </div>
+        <div id="header-actions">
+            <button id="btn-toggle-center" class="active-toggle" title="Centralização automática">📍 Centro</button>
+            <button id="btn-layers" title="Alternar camada do mapa">🗺️ Camada</button>
+            <button id="btn-open-settings" title="Configurações">⚙️</button>
+        </div>
+    </div>
+
+    <!-- MAPA -->
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div id="bottom-bar">
+        <button id="btn-start-gps" class="primary-action"><span class="btn-icon">📡</span> Iniciar GPS</button>
+        <button id="btn-collect"><span class="btn-icon">📍</span> Coletar</button>
+        <button id="btn-finish-area"><span class="btn-icon">⏹️</span> Fechar Área</button>
+        <button id="btn-measure"><span class="btn-icon">📏</span> Distância</button>
+        <button id="btn-open-table"><span class="btn-icon">📋</span> Tabela</button>
+        <button id="btn-export-open"><span class="btn-icon">💾</span> Exportar</button>
+        <button id="btn-import-open"><span class="btn-icon">📂</span> Importar</button>
+        <button id="btn-projects-open"><span class="btn-icon">📁</span> Projetos</button>
+        <button id="btn-clear" class="danger-action"><span class="btn-icon">🗑️</span> Limpar</button>
+    </div>
+
+    <!-- BACKDROP -->
+    <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+    <!-- PAINEL TABELA -->
+    <div class="overlay-panel" id="panel-table">
+        <div class="panel-header"><h3>📋 Pontos Coletados</h3><button id="btn-close-table">✕</button></div>
+        <div class="panel-body" id="table-body">
+            <p style="color:#888;text-align:center;padding:30px;">Nenhum ponto coletado ainda.</p>
+        </div>
+    </div>
+
+    <!-- PAINEL CONFIGURAÇÕES -->
+    <div class="overlay-panel" id="panel-settings">
+        <div class="panel-header"><h3>⚙️ Configurações</h3><button id="btn-close-settings">✕</button></div>
+        <div class="panel-body">
+            <div class="setting-row"><label>Precisão mínima (m):</label><input type="range" id="set-precision" min="1" max="50" value="10" step="1"><span class="val-display" id="val-precision">10m</span></div>
+            <div class="setting-row"><label>Nome do projeto:</label><input type="text" id="set-project-name" placeholder="Meu Levantamento"></div>
+            <div class="setting-row"><label>Modo de medição:</label><select id="set-measure-mode"><option value="all">Todos os pontos (polilinha)</option><option value="last2">Últimos 2 pontos</option></select></div>
+            <button id="btn-save-settings" style="width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;">Salvar Configurações</button>
+        </div>
+    </div>
+
+    <!-- PAINEL EXPORTAR -->
+    <div class="overlay-panel" id="panel-export">
+        <div class="panel-header"><h3>💾 Exportar Dados</h3><button id="btn-close-export">✕</button></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:10px;">
+            <p>Escolha o formato:</p>
+            <button class="export-btn" data-format="kml">📄 KML (Google Earth)</button>
+            <button class="export-btn" data-format="csv">📊 CSV (Planilha)</button>
+            <button class="export-btn" data-format="gpx">📍 GPX (GPS Exchange)</button>
+            <button class="export-btn" data-format="geojson">🗺️ GeoJSON</button>
+            <button class="export-btn" data-format="txt">📝 TXT (Texto)</button>
+            <style>
+                .export-btn {
+                    padding: 14px;
+                    border: 2px solid var(--border);
+                    border-radius: 10px;
+                    background: #fff;
+                    font-size: 14px;
+                    cursor: pointer;
+                    text-align: left;
+                    transition: all var(--transition);
+                    font-weight: 500;
+                }
+                .export-btn:hover,
+                .export-btn:active {
+                    background: #e8f5e9;
+                    border-color: var(--accent);
+                }
+            </style>
+        </div>
+    </div>
+
+    <!-- PAINEL IMPORTAR -->
+    <div class="overlay-panel" id="panel-import">
+        <div class="panel-header"><h3>📂 Importar Arquivo</h3><button id="btn-close-import">✕</button></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:10px;">
+            <p>Selecione um arquivo KML, CSV ou GeoJSON:</p>
+            <input type="file" id="import-file-input" accept=".kml,.csv,.geojson,.json,.gpx,.txt" style="padding:10px;font-size:14px;">
+            <button id="btn-do-import" style="padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">Importar Arquivo</button>
+        </div>
+    </div>
+
+    <!-- PAINEL PROJETOS -->
+    <div class="overlay-panel" id="panel-projects">
+        <div class="panel-header"><h3>📁 Projetos Salvos</h3><button id="btn-close-projects">✕</button></div>
+        <div class="panel-body" id="projects-list-body">
+            <p style="color:#888;text-align:center;padding:30px;">Carregando...</p>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+    <script>
+        (function() {
+            // ==================== CONSTANTES ====================
+            const LS_PREFIX = 'campogis_';
+            const DEFAULT_PROJECT_NAME = 'Levantamento Padrão';
+
+            // ==================== ELEMENTOS DOM ====================
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const signalDot = $('#signal-dot');
+            const infLat = $('#inf-lat');
+            const infLng = $('#inf-lng');
+            const infAlt = $('#inf-alt');
+            const infPrec = $('#inf-prec');
+            const infSat = $('#inf-sat');
+            const infVel = $('#inf-vel');
+            const infTime = $('#inf-time');
+            const btnToggleCenter = $('#btn-toggle-center');
+            const btnLayers = $('#btn-layers');
+            const btnOpenSettings = $('#btn-open-settings');
+            const btnStartGps = $('#btn-start-gps');
+            const btnCollect = $('#btn-collect');
+            const btnFinishArea = $('#btn-finish-area');
+            const btnMeasure = $('#btn-measure');
+            const btnOpenTable = $('#btn-open-table');
+            const btnExportOpen = $('#btn-export-open');
+            const btnImportOpen = $('#btn-import-open');
+            const btnProjectsOpen = $('#btn-projects-open');
+            const btnClear = $('#btn-clear');
+            const overlayBackdrop = $('#overlay-backdrop');
+            const panelTable = $('#panel-table');
+            const panelSettings = $('#panel-settings');
+            const panelExport = $('#panel-export');
+            const panelImport = $('#panel-import');
+            const panelProjects = $('#panel-projects');
+            const tableBody = $('#table-body');
+            const toastContainer = $('#toast-container');
+            const setPrecision = $('#set-precision');
+            const valPrecision = $('#val-precision');
+            const setProjectName = $('#set-project-name');
+            const setMeasureMode = $('#set-measure-mode');
+            const importFileInput = $('#import-file-input');
+            const projectsListBody = $('#projects-list-body');
+
+            // ==================== ESTADO GLOBAL ====================
+            let state = {
+                gpsActive: false,
+                watchId: null,
+                currentPosition: null,
+                points: [], // {id, lat, lng, alt, precision, timestamp, dateStr}
+                polygons: [], // {id, pointIds, areaM2, perimeterM, puntos: [...]}
+                distanceMeasurements: [], // {id, pointIds, totalDistanceM, puntos: [...]}
+                centerOnGPS: true,
+                precisionFilter: 10, // metros
+                projectName: DEFAULT_PROJECT_NAME,
+                measureMode: 'all', // 'all' | 'last2'
+                currentLayer: 'streets', // 'streets' | 'satellite' | 'topo'
+                pointCounter: 0,
+                polyCounter: 0,
+                distCounter: 0,
+            };
+
+            // ==================== MAPA ====================
+            let map, currentPosMarker, accuracyCircle;
+            let pointsLayerGroup, polygonsLayerGroup, measurementsLayerGroup;
+            let allMarkers = [];
+
+            const tileLayers = {
+                streets: {
+                    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    attr: '© OpenStreetMap',
+                    name: 'Ruas'
+                },
+                satellite: {
+                    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                    attr: '© Esri',
+                    name: 'Satélite'
+                },
+                topo: {
+                    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+                    attr: '© OpenTopoMap',
+                    name: 'Topográfico'
+                },
+            };
+            let currentTileLayer;
+
+            function initMap() {
+                map = L.map('map', {
+                    zoomControl: true,
+                    attributionControl: true,
+                    zoom: 17,
+                    center: [-15.7934, -47.8823], // Brasília como padrão
+                });
+
+                currentTileLayer = L.tileLayer(tileLayers['streets'].url, {
+                    attribution: tileLayers['streets'].attr,
+                    maxZoom: 21,
+                }).addTo(map);
+
+                pointsLayerGroup = L.layerGroup().addTo(map);
+                polygonsLayerGroup = L.layerGroup().addTo(map);
+                measurementsLayerGroup = L.layerGroup().addTo(map);
+
+                // Forçar redimensionamento
+                setTimeout(() => map.invalidateSize(), 300);
+                window.addEventListener('resize', () => map.invalidateSize());
+            }
+
+            function switchLayer(layerKey) {
+                if (currentTileLayer) map.removeLayer(currentTileLayer);
+                currentTileLayer = L.tileLayer(tileLayers[layerKey].url, {
+                    attribution: tileLayers[layerKey].attr,
+                    maxZoom: 21,
+                }).addTo(map);
+                state.currentLayer = layerKey;
+                toast(`Camada: ${tileLayers[layerKey].name}`, 'success');
+            }
+
+            function updateCurrentPosMarker(lat, lng, precision) {
+                if (currentPosMarker) map.removeLayer(currentPosMarker);
+                if (accuracyCircle) map.removeLayer(accuracyCircle);
+
+                const icon = L.divIcon({
+                    className: 'gps-current-marker',
+                    html: '<div style="width:18px;height:18px;background:#1a5e2a;border:3px solid #fff;border-radius:50%;box-shadow:0 0 10px rgba(26,94,42,0.7);animation:pulse 1.5s infinite;"></div>',
+                    iconSize: [18, 18],
+                    iconAnchor: [9, 9],
+                });
+
+                currentPosMarker = L.marker([lat, lng], { icon, zIndexOffset: 1000 }).addTo(map);
+                accuracyCircle = L.circle([lat, lng], {
+                    radius: precision,
+                    color: '#1a5e2a',
+                    fillColor: '#4caf50',
+                    fillOpacity: 0.15,
+                    weight: 1.5,
+                    dashArray: '4 4',
+                }).addTo(map);
+
+                if (state.centerOnGPS) {
+                    map.setView([lat, lng], map.getZoom(), { animate: true, duration: 0.5 });
+                }
+            }
+
+            function refreshAllPointsOnMap() {
+                pointsLayerGroup.clearLayers();
+                allMarkers = [];
+                state.points.forEach((p, idx) => {
+                    const icon = L.divIcon({
+                        className: 'point-marker',
+                        html: `<div style="width:26px;height:26px;background:#ff6d00;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,0.4);">${p.id}</div>`,
+                        iconSize: [26, 26],
+                        iconAnchor: [13, 13],
+                    });
+                    const marker = L.marker([p.lat, p.lng], { icon }).bindPopup(
+                        `<b>Ponto #${p.id}</b><br>Lat: ${p.lat.toFixed(7)}<br>Lng: ${p.lng.toFixed(7)}<br>Prec: ${p.precision.toFixed(1)}m<br>${p.dateStr}`
+                    );
+                    marker.addTo(pointsLayerGroup);
+                    allMarkers.push({ id: p.id, marker, point: p });
+                });
+                refreshPolygonsOnMap();
+                refreshMeasurementsOnMap();
+            }
+
+            function refreshPolygonsOnMap() {
+                polygonsLayerGroup.clearLayers();
+                state.polygons.forEach((poly, pIdx) => {
+                    const pts = poly.puntos || [];
+                    if (pts.length < 3) return;
+                    const latlngs = pts.map(p => [p.lat, p.lng]);
+                    latlngs.push([pts[0].lat, pts[0].lng]); // fechar
+                    const polygon = L.polygon(latlngs, {
+                        color: '#1a5e2a',
+                        fillColor: '#4caf50',
+                        fillOpacity: 0.25,
+                        weight: 2.5,
+                    }).addTo(polygonsLayerGroup);
+                    polygon.bindPopup(
+                        `<b>Polígono #${poly.id}</b><br>Área: ${poly.areaM2.toFixed(2)} m²<br>${(poly.areaM2/10000).toFixed(4)} ha<br>${(poly.areaM2/1e6).toFixed(6)} km²<br>Perímetro: ${poly.perimeterM.toFixed(2)} m`
+                    );
+                    // Marcador de centroide
+                    const centroid = getCentroid(pts);
+                    if (centroid) {
+                        L.circleMarker([centroid.lat, centroid.lng], {
+                            radius: 4,
+                            color: '#1a5e2a',
+                            fillColor: '#fff',
+                            fillOpacity: 1,
+                            weight: 2,
+                        }).addTo(polygonsLayerGroup).bindPopup(`Área: ${poly.areaM2.toFixed(0)} m²`);
+                    }
+                });
+            }
+
+            function refreshMeasurementsOnMap() {
+                measurementsLayerGroup.clearLayers();
+                state.distanceMeasurements.forEach((dm, dIdx) => {
+                    const pts = dm.puntos || [];
+                    if (pts.length < 2) return;
+                    const latlngs = pts.map(p => [p.lat, p.lng]);
+                    const line = L.polyline(latlngs, {
+                        color: '#1565c0',
+                        weight: 3,
+                        dashArray: '8 6',
+                    }).addTo(measurementsLayerGroup);
+                    line.bindPopup(
+                        `<b>Medição #${dm.id}</b><br>Distância total: ${dm.totalDistanceM.toFixed(2)} m<br>${(dm.totalDistanceM/1000).toFixed(4)} km`
+                    );
+                });
+            }
+
+            function getCentroid(points) {
+                if (!points || points.length === 0) return null;
+                let latSum = 0,
+                    lngSum = 0;
+                points.forEach(p => { latSum += p.lat;
+                    lngSum += p.lng; });
+                return { lat: latSum / points.length, lng: lngSum / points.length };
+            }
+
+            // ==================== GPS ====================
+            function startGPS() {
+                if (!navigator.geolocation) {
+                    toast('Geolocalização não suportada neste navegador.', 'error');
+                    return;
+                }
+                if (state.gpsActive && state.watchId !== null) {
+                    stopGPS();
+                }
+                state.gpsActive = true;
+                btnStartGps.textContent = '🛑 Parar GPS';
+                btnStartGps.style.background = '#c62828';
+                btnStartGps.style.color = '#fff';
+                btnStartGps.style.borderColor = '#c62828';
+                signalDot.className = 'signal-dot yellow';
+
+                const options = {
+                    enableHighAccuracy: true,
+                    timeout: 30000,
+                    maximumAge: 1000,
+                };
+
+                state.watchId = navigator.geolocation.watchPosition(
+                    onGPSSuccess,
+                    onGPSError,
+                    options
+                );
+                toast('GPS iniciado. Aguardando sinal...', 'success');
+            }
+
+            function stopGPS() {
+                if (state.watchId !== null) {
+                    navigator.geolocation.clearWatch(state.watchId);
+                    state.watchId = null;
+                }
+                state.gpsActive = false;
+                btnStartGps.textContent = '📡 Iniciar GPS';
+                btnStartGps.style.background = '';
+                btnStartGps.style.color = '';
+                btnStartGps.style.borderColor = '';
+                signalDot.className = 'signal-dot off';
+                updateGPSDisplay(null);
+                toast('GPS parado.', 'warning');
+            }
+
+            function onGPSSuccess(pos) {
+                state.currentPosition = pos;
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                const alt = pos.coords.altitude;
+                const precision = pos.coords.accuracy;
+                const speed = pos.coords.speed;
+                const timestamp = pos.timestamp;
+                const dateStr = new Date(timestamp).toLocaleString('pt-BR');
+
+                updateGPSDisplay({ lat, lng, alt, precision, speed, timestamp, dateStr });
+                updateSignalDot(precision);
+                updateCurrentPosMarker(lat, lng, precision);
+
+                // Auto-salvar posição no localStorage para recuperação
+                try {
+                    localStorage.setItem(LS_PREFIX + 'last_position', JSON.stringify({ lat, lng, timestamp }));
+                } catch (e) {}
+            }
+
+            function onGPSError(err) {
+                console.warn('Erro GPS:', err.message);
+                signalDot.className = 'signal-dot red';
+                let msg = 'Erro ao obter localização.';
+                if (err.code === 1) msg = 'Permissão de localização negada.';
+                if (err.code === 2) msg = 'Sinal GPS indisponível.';
+                if (err.code === 3) msg = 'Timeout do GPS.';
+                toast(msg, 'error');
+            }
+
+            function updateGPSDisplay(data) {
+                if (!data) {
+                    infLat.textContent = '--';
+                    infLng.textContent = '--';
+                    infAlt.textContent = '--';
+                    infPrec.textContent = '--';
+                    infSat.textContent = '--';
+                    infVel.textContent = '--';
+                    infTime.textContent = '--';
+                    return;
+                }
+                infLat.textContent = data.lat.toFixed(7);
+                infLng.textContent = data.lng.toFixed(7);
+                infAlt.textContent = data.alt !== null && data.alt !== undefined ? data.alt.toFixed(2) + 'm' : 'N/D';
+                infPrec.textContent = data.precision.toFixed(1) + 'm';
+                infVel.textContent = data.speed !== null && data.speed !== undefined ? (data.speed * 3.6).toFixed(1) +
+                    'km/h' : 'N/D';
+                infTime.textContent = data.dateStr.split(' ')[1] || data.dateStr;
+                // Satélites estimados (não disponível diretamente, estimamos pela precisão)
+                const satEst = estimateSatellites(data.precision);
+                infSat.textContent = '~' + satEst;
+            }
+
+            function estimateSatellites(precision) {
+                if (precision <= 1) return '12+';
+                if (precision <= 3) return '8-12';
+                if (precision <= 10) return '5-8';
+                if (precision <= 30) return '3-5';
+                return '<3';
+            }
+
+            function updateSignalDot(precision) {
+                signalDot.classList.remove('red', 'yellow', 'green', 'off');
+                if (precision <= state.precisionFilter) {
+                    signalDot.classList.add('green');
+                } else if (precision <= state.precisionFilter * 2) {
+                    signalDot.classList.add('yellow');
+                } else {
+                    signalDot.classList.add('red');
+                }
+            }
+
+            // ==================== COLETA DE PONTOS ====================
+            function collectPoint() {
+                if (!state.currentPosition) {
+                    toast('GPS não está ativo. Inicie o GPS primeiro.', 'warning');
+                    return;
+                }
+                const pos = state.currentPosition.coords;
+                const precision = pos.accuracy;
+                if (precision > state.precisionFilter) {
+                    toast(
+                        `Precisão insuficiente: ${precision.toFixed(1)}m (máx: ${state.precisionFilter}m). Aguarde melhor sinal.`,
+                        'warning');
+                    return;
+                }
+                state.pointCounter++;
+                const newPoint = {
+                    id: state.pointCounter,
+                    lat: pos.latitude,
+                    lng: pos.longitude,
+                    alt: pos.altitude !== null && pos.altitude !== undefined ? pos.altitude : null,
+                    precision: precision,
+                    timestamp: state.currentPosition.timestamp,
+                    dateStr: new Date(state.currentPosition.timestamp).toLocaleString('pt-BR'),
+                };
+                state.points.push(newPoint);
+                refreshAllPointsOnMap();
+                updateTablePanel();
+                autoSaveProject();
+                toast(`Ponto #${newPoint.id} coletado! (Prec: ${precision.toFixed(1)}m)`, 'success');
+            }
+
+            function finishArea() {
+                if (state.points.length < 3) {
+                    toast('São necessários pelo menos 3 pontos para formar uma área.', 'warning');
+                    return;
+                }
+                const pts = [...state.points]; // usa todos os pontos atuais
+                const areaM2 = calculatePolygonArea(pts);
+                const perimeterM = calculatePerimeter(pts);
+                state.polyCounter++;
+                const newPoly = {
+                    id: state.polyCounter,
+                    pointIds: pts.map(p => p.id),
+                    puntos: pts,
+                    areaM2: areaM2,
+                    perimeterM: perimeterM,
+                    created: new Date().toISOString(),
+                };
+                state.polygons.push(newPoly);
+                refreshPolygonsOnMap();
+                updateTablePanel();
+                autoSaveProject();
+                toast(
+                    `Área calculada: ${areaM2.toFixed(2)} m² | ${(areaM2/10000).toFixed(4)} ha | ${(areaM2/1e6).toFixed(6)} km²`,
+                    'success');
+            }
+
+            function measureDistance() {
+                let ptsToMeasure = [];
+                if (state.measureMode === 'last2' && state.points.length >= 2) {
+                    ptsToMeasure = state.points.slice(-2);
+                } else if (state.points.length >= 2) {
+                    ptsToMeasure = [...state.points];
+                } else {
+                    toast('São necessários pelo menos 2 pontos para medir distância.', 'warning');
+                    return;
+                }
+                const totalDist = calculateTotalDistance(ptsToMeasure);
+                state.distCounter++;
+                const newDist = {
+                    id: state.distCounter,
+                    pointIds: ptsToMeasure.map(p => p.id),
+                    puntos: ptsToMeasure,
+                    totalDistanceM: totalDist,
+                    created: new Date().toISOString(),
+                };
+                state.distanceMeasurements.push(newDist);
+                refreshMeasurementsOnMap();
+                updateTablePanel();
+                autoSaveProject();
+                // Azimute entre primeiro e último
+                if (ptsToMeasure.length >= 2) {
+                    const az = calculateAzimuth(ptsToMeasure[0], ptsToMeasure[ptsToMeasure.length - 1]);
+                    toast(
+                        `Distância: ${totalDist.toFixed(2)} m | ${(totalDist/1000).toFixed(4)} km | Azimute: ${az.toFixed(1)}°`,
+                        'success');
+                } else {
+                    toast(`Distância total: ${totalDist.toFixed(2)} m | ${(totalDist/1000).toFixed(4)} km`, 'success');
+                }
+            }
+
+            function clearData() {
+                if (state.points.length === 0 && state.polygons.length === 0 && state.distanceMeasurements.length ===
+                    0) {
+                    toast('Nada para limpar.', 'warning');
+                    return;
+                }
+                if (confirm(
+                        'Tem certeza que deseja limpar todos os dados da sessão atual? Esta ação não pode ser desfeita.')) {
+                    state.points = [];
+                    state.polygons = [];
+                    state.distanceMeasurements = [];
+                    state.pointCounter = 0;
+                    state.polyCounter = 0;
+                    state.distCounter = 0;
+                    refreshAllPointsOnMap();
+                    updateTablePanel();
+                    autoSaveProject();
+                    toast('Dados limpos.', 'warning');
+                }
+            }
+
+            // ==================== CÁLCULOS GEODÉSICOS ====================
+            function haversineDistance(p1, p2) {
+                const R = 6371000; // metros
+                const dLat = (p2.lat - p1.lat) * Math.PI / 180;
+                const dLng = (p2.lng - p1.lng) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1.lat * Math.PI / 180) * Math.cos(p2.lat * Math.PI / 180) *
+                    Math.sin(dLng / 2) ** 2;
+                return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function calculateTotalDistance(points) {
+                let total = 0;
+                for (let i = 1; i < points.length; i++) {
+                    total += haversineDistance(points[i - 1], points[i]);
+                }
+                return total;
+            }
+
+            function calculatePerimeter(points) {
+                let total = 0;
+                for (let i = 0; i < points.length; i++) {
+                    const next = (i + 1) % points.length;
+                    total += haversineDistance(points[i], points[next]);
+                }
+                return total;
+            }
+
+            function calculatePolygonArea(points) {
+                if (points.length < 3) return 0;
+                // Projeção para metros usando latitude média
+                const avgLat = points.reduce((s, p) => s + p.lat, 0) / points.length;
+                const cosLat = Math.cos(avgLat * Math.PI / 180);
+                const metersPerDegLat = 111320;
+                const metersPerDegLng = 111320 * cosLat;
+
+                const coords = points.map(p => ({
+                    x: p.lng * metersPerDegLng,
+                    y: p.lat * metersPerDegLat,
+                }));
+
+                // Shoelace formula
+                let area = 0;
+                const n = coords.length;
+                for (let i = 0; i < n; i++) {
+                    const j = (i + 1) % n;
+                    area += coords[i].x * coords[j].y;
+                    area -= coords[j].x * coords[i].y;
+                }
+                return Math.abs(area) / 2;
+            }
+
+            function calculateAzimuth(p1, p2) {
+                const dLng = (p2.lng - p1.lng) * Math.PI / 180;
+                const lat1 = p1.lat * Math.PI / 180;
+                const lat2 = p2.lat * Math.PI / 180;
+                const y = Math.sin(dLng) * Math.cos(lat2);
+                const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+                let bearing = Math.atan2(y, x) * 180 / Math.PI;
+                return (bearing + 360) % 360;
+            }
+
+            // ==================== TABELA ====================
+            function updateTablePanel() {
+                const allPts = [...state.points];
+                if (allPts.length === 0 && state.polygons.length === 0 && state.distanceMeasurements.length === 0) {
+                    tableBody.innerHTML =
+                        '<p style="color:#888;text-align:center;padding:30px;">Nenhum ponto coletado ainda.</p>';
+                    return;
+                }
+                let html = '';
+                if (allPts.length > 0) {
+                    html += '<h4 style="margin-bottom:8px;">📍 Pontos (' + allPts.length + ')</h4>';
+                    html +=
+                        '<table><thead><tr><th>#</th><th>Latitude</th><th>Longitude</th><th>Alt (m)</th><th>Prec (m)</th><th>Data/Hora</th></tr></thead><tbody>';
+                    allPts.forEach(p => {
+                        html +=
+                            `<tr><td><b>${p.id}</b></td><td>${p.lat.toFixed(7)}</td><td>${p.lng.toFixed(7)}</td><td>${p.alt!==null?p.alt.toFixed(2):'N/D'}</td><td>${p.precision.toFixed(1)}</td><td>${p.dateStr}</td></tr>`;
+                    });
+                    html += '</tbody></table>';
+                }
+                if (state.polygons.length > 0) {
+                    html += '<h4 style="margin:16px 0 8px;">⏹️ Polígonos (' + state.polygons.length + ')</h4>';
+                    state.polygons.forEach(poly => {
+                        html +=
+                            `<p style="font-size:12px;margin:4px 0;"><b>Polígono #${poly.id}:</b> ${poly.areaM2.toFixed(2)} m² | ${(poly.areaM2/10000).toFixed(4)} ha | Perím: ${poly.perimeterM.toFixed(2)} m | ${poly.puntos.length} vértices</p>`;
+                    });
+                }
+                if (state.distanceMeasurements.length > 0) {
+                    html += '<h4 style="margin:16px 0 8px;">📏 Distâncias (' + state.distanceMeasurements.length +
+                        ')</h4>';
+                    state.distanceMeasurements.forEach(dm => {
+                        html +=
+                            `<p style="font-size:12px;margin:4px 0;"><b>Medição #${dm.id}:</b> ${dm.totalDistanceM.toFixed(2)} m | ${(dm.totalDistanceM/1000).toFixed(4)} km | ${dm.puntos.length} pontos</p>`;
+                    });
+                }
+                tableBody.innerHTML = html;
+            }
+
+            // ==================== EXPORTAÇÃO ====================
+            function exportData(format) {
+                if (state.points.length === 0 && state.polygons.length === 0 && state.distanceMeasurements.length ===
+                    0) {
+                    toast('Nenhum dado para exportar.', 'warning');
+                    return;
+                }
+                let content, filename, mimeType;
+                const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                const baseName = (state.projectName || 'levantamento').replace(/\s+/g, '_');
+
+                switch (format) {
+                    case 'kml':
+                        content = generateKML();
+                        filename = `${baseName}_${timestamp}.kml`;
+                        mimeType = 'application/vnd.google-earth.kml+xml';
+                        break;
+                    case 'csv':
+                        content = generateCSV();
+                        filename = `${baseName}_${timestamp}.csv`;
+                        mimeType = 'text/csv;charset=utf-8';
+                        break;
+                    case 'gpx':
+                        content = generateGPX();
+                        filename = `${baseName}_${timestamp}.gpx`;
+                        mimeType = 'application/gpx+xml';
+                        break;
+                    case 'geojson':
+                        content = generateGeoJSON();
+                        filename = `${baseName}_${timestamp}.geojson`;
+                        mimeType = 'application/geo+json';
+                        break;
+                    case 'txt':
+                        content = generateTXT();
+                        filename = `${baseName}_${timestamp}.txt`;
+                        mimeType = 'text/plain;charset=utf-8';
+                        break;
+                    default:
+                        return;
+                }
+                downloadFile(content, filename, mimeType);
+                toast(`Exportado como ${format.toUpperCase()}!`, 'success');
+                closeAllPanels();
+            }
+
+            function generateKML() {
+                let kml = `<?xml version="1.0" encoding="UTF-8"?>
+        <kml xmlns="http://www.opengis.net/kml/2.2">
+        <Document>
+        <name>${escapeXML(state.projectName)}</name>
+        <description>Levantamento CampoGIS</description>`;
+                // Pontos
+                state.points.forEach(p => {
+                    kml += `
+        <Placemark>
+        <name>Ponto #${p.id}</name>
+        <description>Prec: ${p.precision.toFixed(1)}m | ${p.dateStr}</description>
+        <Point><coordinates>${p.lng},${p.lat},${p.alt||0}</coordinates></Point>
+        </Placemark>`;
+                });
+                // Polígonos
+                state.polygons.forEach(poly => {
+                    kml += `
+        <Placemark>
+        <name>Polígono #${poly.id}</name>
+        <description>Área: ${poly.areaM2.toFixed(2)} m²</description>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>`;
+                    poly.puntos.forEach(p => { kml += `${p.lng},${p.lat},${p.alt||0} `; });
+                    if (poly.puntos.length > 0) {
+                        const fp = poly.puntos[0];
+                        kml += `${fp.lng},${fp.lat},${fp.alt||0}`;
+                    }
+                    kml += `</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        </Placemark>`;
+                });
+                // Distâncias
+                state.distanceMeasurements.forEach(dm => {
+                    kml += `
+        <Placemark>
+        <name>Medição #${dm.id}</name>
+        <description>Distância: ${dm.totalDistanceM.toFixed(2)} m</description>
+        <LineString><coordinates>`;
+                    dm.puntos.forEach(p => { kml += `${p.lng},${p.lat},${p.alt||0} `; });
+                    kml += `</coordinates></LineString>
+        </Placemark>`;
+                });
+                kml += `</Document></kml>`;
+                return kml;
+            }
+
+            function generateCSV() {
+                let csv = 'ID,Tipo,Latitude,Longitude,Altitude,Precisao(m),DataHora,Area_m2,Perimetro_m,Distancia_m\n';
+                state.points.forEach(p => {
+                    csv +=
+                        `${p.id},Ponto,${p.lat},${p.lng},${p.alt||''},${p.precision.toFixed(1)},${p.dateStr},,,,\n`;
+                });
+                state.polygons.forEach(poly => {
+                    csv +=
+                        `${poly.id},Poligono,${poly.puntos[0]?.lat||''},${poly.puntos[0]?.lng||''},,${poly.puntos.length} vertices,${poly.created||''},${poly.areaM2.toFixed(2)},${poly.perimeterM.toFixed(2)},\n`;
+                });
+                state.distanceMeasurements.forEach(dm => {
+                    csv +=
+                        `${dm.id},Distancia,${dm.puntos[0]?.lat||''},${dm.puntos[0]?.lng||''},,${dm.puntos.length} pontos,${dm.created||''},,,${dm.totalDistanceM.toFixed(2)}\n`;
+                });
+                return csv;
+            }
+
+            function generateGPX() {
+                let gpx = `<?xml version="1.0" encoding="UTF-8"?>
+        <gpx version="1.1" creator="CampoGIS" xmlns="http://www.topografix.com/GPX/1/1">
+        <metadata><name>${escapeXML(state.projectName)}</name></metadata>`;
+                state.points.forEach(p => {
+                    gpx +=
+                        `<wpt lat="${p.lat}" lon="${p.lng}"><ele>${p.alt||0}</ele><name>Ponto #${p.id}</name><desc>Prec: ${p.precision.toFixed(1)}m</desc><time>${new Date(p.timestamp).toISOString()}</time></wpt>\n`;
+                });
+                if (state.points.length >= 2) {
+                    gpx += `<trk><name>Trilha</name><trkseg>`;
+                    state.points.forEach(p => {
+                        gpx +=
+                            `<trkpt lat="${p.lat}" lon="${p.lng}"><ele>${p.alt||0}</ele><time>${new Date(p.timestamp).toISOString()}</time></trkpt>\n`;
+                    });
+                    gpx += `</trkseg></trk>`;
+                }
+                gpx += `</gpx>`;
+                return gpx;
+            }
+
+            function generateGeoJSON() {
+                const features = [];
+                state.points.forEach(p => {
+                    features.push({
+                        type: 'Feature',
+                        geometry: { type: 'Point', coordinates: [p.lng, p.lat, p.alt || 0] },
+                        properties: { id: p.id, precision: p.precision, timestamp: p.dateStr,
+                            tipo: 'ponto' },
+                    });
+                });
+                state.polygons.forEach(poly => {
+                    const coords = poly.puntos.map(p => [p.lng, p.lat, p.alt || 0]);
+                    if (coords.length > 0) coords.push([poly.puntos[0].lng, poly.puntos[0].lat, poly.puntos[0]
+                        .alt || 0
+                    ]);
+                    features.push({
+                        type: 'Feature',
+                        geometry: { type: 'Polygon', coordinates: [coords] },
+                        properties: { id: poly.id, areaM2: poly.areaM2, perimeterM: poly.perimeterM,
+                            tipo: 'poligono' },
+                    });
+                });
+                state.distanceMeasurements.forEach(dm => {
+                    const coords = dm.puntos.map(p => [p.lng, p.lat, p.alt || 0]);
+                    features.push({
+                        type: 'Feature',
+                        geometry: { type: 'LineString', coordinates: coords },
+                        properties: { id: dm.id, totalDistanceM: dm.totalDistanceM, tipo: 'distancia' },
+                    });
+                });
+                return JSON.stringify({ type: 'FeatureCollection', features }, null, 2);
+            }
+
+            function generateTXT() {
+                let txt = `Levantamento: ${state.projectName}\n`;
+                txt += `Exportado em: ${new Date().toLocaleString('pt-BR')}\n`;
+                txt += `${'='.repeat(60)}\n\n`;
+                txt += `PONTOS COLETADOS (${state.points.length}):\n`;
+                txt +=
+                    `${'ID'.padEnd(5)}${'Latitude'.padEnd(14)}${'Longitude'.padEnd(14)}${'Alt(m)'.padEnd(10)}${'Prec(m)'.padEnd(10)}${'Data/Hora'}\n`;
+                txt += `${'-'.repeat(60)}\n`;
+                state.points.forEach(p => {
+                    txt +=
+                        `${String(p.id).padEnd(5)}${p.lat.toFixed(7).padEnd(14)}${p.lng.toFixed(7).padEnd(14)}${String(p.alt||'N/D').padEnd(10)}${p.precision.toFixed(1).padEnd(10)}${p.dateStr}\n`;
+                });
+                txt += `\nPOLÍGONOS (${state.polygons.length}):\n`;
+                state.polygons.forEach(poly => {
+                    txt +=
+                        `Polígono #${poly.id}: ${poly.areaM2.toFixed(2)} m² | ${(poly.areaM2/10000).toFixed(4)} ha | Perímetro: ${poly.perimeterM.toFixed(2)} m\n`;
+                });
+                txt += `\nDISTÂNCIAS (${state.distanceMeasurements.length}):\n`;
+                state.distanceMeasurements.forEach(dm => {
+                    txt +=
+                        `Medição #${dm.id}: ${dm.totalDistanceM.toFixed(2)} m | ${(dm.totalDistanceM/1000).toFixed(4)} km\n`;
+                });
+                return txt;
+            }
+
+            function downloadFile(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function escapeXML(str) {
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g,
+                    '&quot;');
+            }
+
+            // ==================== IMPORTAÇÃO ====================
+            function importFile(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    try {
+                        if (ext === 'kml') parseKML(content);
+                        else if (ext === 'csv') parseCSV(content);
+                        else if (ext === 'geojson' || ext === 'json') parseGeoJSON(content);
+                        else if (ext === 'gpx') parseGPX(content);
+                        else if (ext === 'txt') parseTXT(content);
+                        else {
+                            toast('Formato não reconhecido. Use KML, CSV, GeoJSON, GPX ou TXT.', 'error');
+                            return;
+                        }
+                        refreshAllPointsOnMap();
+                        updateTablePanel();
+                        autoSaveProject();
+                        toast(`Importado com sucesso! ${state.points.length} pontos carregados.`, 'success');
+                        closeAllPanels();
+                    } catch (err) {
+                        console.error(err);
+                        toast('Erro ao interpretar o arquivo. Verifique o formato.', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function parseKML(content) {
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(content, 'text/xml');
+                const placemarks = xml.querySelectorAll('Placemark');
+                placemarks.forEach(pm => {
+                    const name = pm.querySelector('name')?.textContent || '';
+                    const coordsEl = pm.querySelector('Point coordinates, LineString coordinates, Polygon coordinates');
+                    if (!coordsEl) return;
+                    const coordText = coordsEl.textContent.trim();
+                    const coordParts = coordText.split(/\s+/);
+                    coordParts.forEach(cp => {
+                        const parts = cp.split(',');
+                        if (parts.length >= 2) {
+                            const lng = parseFloat(parts[0]);
+                            const lat = parseFloat(parts[1]);
+                            const alt = parts.length >= 3 ? parseFloat(parts[2]) : null;
+                            if (!isNaN(lat) && !isNaN(lng)) {
+                                state.pointCounter++;
+                                state.points.push({
+                                    id: state.pointCounter,
+                                    lat,
+                                    lng,
+                                    alt,
+                                    precision: 0,
+                                    timestamp: Date.now(),
+                                    dateStr: new Date().toLocaleString('pt-BR'),
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+
+            function parseCSV(content) {
+                const lines = content.split('\n').filter(l => l.trim());
+                if (lines.length < 2) return;
+                const header = lines[0].toLowerCase();
+                const latIdx = header.includes('latitude') ? header.split(',').findIndex(h => h.trim() === 'latitude') :
+                    header.split(',').findIndex(h => h.trim().includes('lat'));
+                const lngIdx = header.includes('longitude') ? header.split(',').findIndex(h => h.trim() === 'longitude') :
+                    header.split(',').findIndex(h => h.trim().includes('lng') || h.trim().includes('lon'));
+                if (latIdx < 0 || lngIdx < 0) {
+                    // Tenta encontrar colunas por posição comum
+                    toast('CSV deve conter colunas Latitude e Longitude.', 'error');
+                    return;
+                }
+                const cols = header.split(',');
+                for (let i = 1; i < lines.length; i++) {
+                    const vals = lines[i].split(',');
+                    if (vals.length > Math.max(latIdx, lngIdx)) {
+                        const lat = parseFloat(vals[latIdx]);
+                        const lng = parseFloat(vals[lngIdx]);
+                        if (!isNaN(lat) && !isNaN(lng)) {
+                            state.pointCounter++;
+                            state.points.push({
+                                id: state.pointCounter,
+                                lat,
+                                lng,
+                                alt: null,
+                                precision: 0,
+                                timestamp: Date.now(),
+                                dateStr: new Date().toLocaleString('pt-BR'),
+                            });
+                        }
+                    }
+                }
+            }
+
+            function parseGeoJSON(content) {
+                const geojson = JSON.parse(content);
+                const features = geojson.features || [geojson];
+                features.forEach(f => {
+                    if (!f.geometry) return;
+                    const coords = f.geometry.coordinates;
+                    const type = f.geometry.type;
+                    const extractPoints = (c) => {
+                        if (type === 'Point') {
+                            return [
+                                [c[0], c[1], c[2] || null]
+                            ];
+                        }
+                        if (type === 'LineString') return c.map(p => [p[0], p[1], p[2] || null]);
+                        if (type === 'Polygon') return (c[0] || []).map(p => [p[0], p[1], p[2] || null]);
+                        if (type === 'MultiPoint') return c.map(p => [p[0], p[1], p[2] || null]);
+                        return [];
+                    };
+                    const pts = extractPoints(coords);
+                    pts.forEach(p => {
+                        if (!isNaN(p[1]) && !isNaN(p[0])) {
+                            state.pointCounter++;
+                            state.points.push({
+                                id: state.pointCounter,
+                                lat: p[1],
+                                lng: p[0],
+                                alt: p[2] || null,
+                                precision: 0,
+                                timestamp: Date.now(),
+                                dateStr: new Date().toLocaleString('pt-BR'),
+                            });
+                        }
+                    });
+                });
+            }
+
+            function parseGPX(content) {
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(content, 'text/xml');
+                const wpts = xml.querySelectorAll('wpt');
+                wpts.forEach(wpt => {
+                    const lat = parseFloat(wpt.getAttribute('lat'));
+                    const lng = parseFloat(wpt.getAttribute('lon'));
+                    const ele = wpt.querySelector('ele')?.textContent;
+                    if (!isNaN(lat) && !isNaN(lng)) {
+                        state.pointCounter++;
+                        state.points.push({
+                            id: state.pointCounter,
+                            lat,
+                            lng,
+                            alt: ele ? parseFloat(ele) : null,
+                            precision: 0,
+                            timestamp: Date.now(),
+                            dateStr: new Date().toLocaleString('pt-BR'),
+                        });
+                    }
+                });
+                const trkpts = xml.querySelectorAll('trkpt');
+                trkpts.forEach(trkpt => {
+                    const lat = parseFloat(trkpt.getAttribute('lat'));
+                    const lng = parseFloat(trkpt.getAttribute('lon'));
+                    if (!isNaN(lat) && !isNaN(lng)) {
+                        state.pointCounter++;
+                        state.points.push({
+                            id: state.pointCounter,
+                            lat,
+                            lng,
+                            alt: null,
+                            precision: 0,
+                            timestamp: Date.now(),
+                            dateStr: new Date().toLocaleString('pt-BR'),
+                        });
+                    }
+                });
+            }
+
+            function parseTXT(content) {
+                const lines = content.split('\n');
+                for (const line of lines) {
+                    const parts = line.trim().split(/\s+/);
+                    if (parts.length >= 2) {
+                        const lat = parseFloat(parts[0]);
+                        const lng = parseFloat(parts[1]);
+                        if (!isNaN(lat) && !isNaN(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+                            state.pointCounter++;
+                            state.points.push({
+                                id: state.pointCounter,
+                                lat,
+                                lng,
+                                alt: null,
+                                precision: 0,
+                                timestamp: Date.now(),
+                                dateStr: new Date().toLocaleString('pt-BR'),
+                            });
+                        }
+                    }
+                }
+            }
+
+            // ==================== PROJETOS (LOCAL STORAGE) ====================
+            function autoSaveProject() {
+                try {
+                    const projectData = {
+                        points: state.points,
+                        polygons: state.polygons,
+                        distanceMeasurements: state.distanceMeasurements,
+                        pointCounter: state.pointCounter,
+                        polyCounter: state.polyCounter,
+                        distCounter: state.distCounter,
+                        projectName: state.projectName,
+                        precisionFilter: state.precisionFilter,
+                        measureMode: state.measureMode,
+                        savedAt: new Date().toISOString(),
+                    };
+                    const key = LS_PREFIX + 'current_project';
+                    localStorage.setItem(key, JSON.stringify(projectData));
+                    // Também salva na lista de projetos
+                    saveToProjectsList(state.projectName, projectData);
+                } catch (e) {
+                    console.warn('Falha ao salvar:', e);
+                }
+            }
+
+            function saveToProjectsList(name, data) {
+                try {
+                    let projects = JSON.parse(localStorage.getItem(LS_PREFIX + 'projects_list') || '[]');
+                    const existingIdx = projects.findIndex(p => p.name === name);
+                    const entry = {
+                        name,
+                        pointsCount: data.points?.length || 0,
+                        polygonsCount: data.polygons?.length || 0,
+                        distCount: data.distanceMeasurements?.length || 0,
+                        savedAt: data.savedAt || new Date().toISOString(),
+                        key: LS_PREFIX + 'proj_' + encodeURIComponent(name),
+                    };
+                    if (existingIdx >= 0) {
+                        projects[existingIdx] = entry;
+                    } else {
+                        projects.push(entry);
+                    }
+                    // Mantém no máximo 50 projetos
+                    if (projects.length > 50) projects = projects.slice(-50);
+                    localStorage.setItem(LS_PREFIX + 'projects_list', JSON.stringify(projects));
+                    localStorage.setItem(entry.key, JSON.stringify(data));
+                } catch (e) {
+                    console.warn('Falha ao salvar na lista:', e);
+                }
+            }
+
+            function loadProject(name) {
+                try {
+                    const key = LS_PREFIX + 'proj_' + encodeURIComponent(name);
+                    const raw = localStorage.getItem(key);
+                    if (!raw) {
+                        toast('Projeto não encontrado.', 'error');
+                        return;
+                    }
+                    const data = JSON.parse(raw);
+                    state.points = data.points || [];
+                    state.polygons = data.polygons || [];
+                    state.distanceMeasurements = data.distanceMeasurements || [];
+                    state.pointCounter = data.pointCounter || state.points.length;
+                    state.polyCounter = data.polyCounter || state.polygons.length;
+                    state.distCounter = data.distCounter || state.distanceMeasurements.length;
+                    state.projectName = data.projectName || name;
+                    state.precisionFilter = data.precisionFilter || 10;
+                    state.measureMode = data.measureMode || 'all';
+                    refreshAllPointsOnMap();
+                    updateTablePanel();
+                    setProjectName.value = state.projectName;
+                    setPrecision.value = state.precisionFilter;
+                    valPrecision.textContent = state.precisionFilter + 'm';
+                    setMeasureMode.value = state.measureMode;
+                    autoSaveProject();
+                    closeAllPanels();
+                    toast(`Projeto "${state.projectName}" carregado com ${state.points.length} pontos.`, 'success');
+                } catch (e) {
+                    console.error(e);
+                    toast('Erro ao carregar projeto.', 'error');
+                }
+            }
+
+            function listProjects() {
+                try {
+                    const projects = JSON.parse(localStorage.getItem(LS_PREFIX + 'projects_list') || '[]');
+                    if (projects.length === 0) {
+                        projectsListBody.innerHTML =
+                            '<p style="color:#888;text-align:center;padding:30px;">Nenhum projeto salvo.</p>';
+                    } else {
+                        let html =
+                            '<div style="display:flex;flex-direction:column;gap:8px;">';
+                        projects.reverse().forEach(proj => {
+                            const date = new Date(proj.savedAt).toLocaleString('pt-BR');
+                            html += `
+                    <div style="border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <div style="flex:1;min-width:120px;">
+                    <b style="font-size:14px;">${escapeXML(proj.name)}</b>
+                    <div style="font-size:11px;color:#888;">${proj.pointsCount} pts | ${proj.polygonsCount} políg. | ${proj.distCount} med. | ${date}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button class="load-proj-btn" data-name="${escapeXML(proj.name)}" style="padding:8px 12px;background:var(--primary);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">Carregar</button>
+                    <button class="del-proj-btn" data-name="${escapeXML(proj.name)}" style="padding:8px 10px;background:#fff;color:var(--danger);border:1px solid var(--danger);border-radius:6px;cursor:pointer;font-size:12px;">🗑️</button>
+                    </div>
+                    </div>`;
+                        });
+                        html += '</div>';
+                        projectsListBody.innerHTML = html;
+                        // Event listeners
+                        projectsListBody.querySelectorAll('.load-proj-btn').forEach(btn => {
+                            btn.addEventListener('click', () => loadProject(btn.dataset.name));
+                        });
+                        projectsListBody.querySelectorAll('.del-proj-btn').forEach(btn => {
+                            btn.addEventListener('click', () => deleteProject(btn.dataset.name));
+                        });
+                    }
+                } catch (e) {
+                    projectsListBody.innerHTML = '<p style="color:red;">Erro ao carregar projetos.</p>';
+                }
+            }
+
+            function deleteProject(name) {
+                if (!confirm(`Excluir o projeto "${name}"? Esta ação não pode ser desfeita.`)) return;
+                try {
+                    const key = LS_PREFIX + 'proj_' + encodeURIComponent(name);
+                    localStorage.removeItem(key);
+                    let projects = JSON.parse(localStorage.getItem(LS_PREFIX + 'projects_list') || '[]');
+                    projects = projects.filter(p => p.name !== name);
+                    localStorage.setItem(LS_PREFIX + 'projects_list', JSON.stringify(projects));
+                    toast(`Projeto "${name}" excluído.`, 'warning');
+                    listProjects();
+                } catch (e) {
+                    toast('Erro ao excluir.', 'error');
+                }
+            }
+
+            function renameProject(newName) {
+                if (!newName || !newName.trim()) {
+                    toast('Nome inválido.', 'error');
+                    return;
+                }
+                const oldName = state.projectName;
+                state.projectName = newName.trim();
+                setProjectName.value = state.projectName;
+                autoSaveProject();
+                // Remove o antigo se nomes diferentes
+                if (oldName !== state.projectName && oldName !== DEFAULT_PROJECT_NAME) {
+                    try {
+                        const oldKey = LS_PREFIX + 'proj_' + encodeURIComponent(oldName);
+                        localStorage.removeItem(oldKey);
+                        let projects = JSON.parse(localStorage.getItem(LS_PREFIX + 'projects_list') || '[]');
+                        projects = projects.filter(p => p.name !== oldName);
+                        localStorage.setItem(LS_PREFIX + 'projects_list', JSON.stringify(projects));
+                    } catch (e) {}
+                }
+                toast(`Projeto renomeado para "${state.projectName}".`, 'success');
+            }
+
+            // ==================== UI - PAINÉIS ====================
+            function openPanel(panel) {
+                closeAllPanels();
+                panel.classList.add('open');
+                overlayBackdrop.classList.add('show');
+                if (panel === panelTable) updateTablePanel();
+                if (panel === panelProjects) listProjects();
+                if (panel === panelSettings) {
+                    setPrecision.value = state.precisionFilter;
+                    valPrecision.textContent = state.precisionFilter + 'm';
+                    setProjectName.value = state.projectName;
+                    setMeasureMode.value = state.measureMode;
+                }
+            }
+
+            function closeAllPanels() {
+                [panelTable, panelSettings, panelExport, panelImport, panelProjects].forEach(p => p.classList.remove(
+                    'open'));
+                overlayBackdrop.classList.remove('show');
+            }
+
+            function toast(msg, type = '') {
+                const el = document.createElement('div');
+                el.className = 'toast ' + type;
+                el.textContent = msg;
+                toastContainer.appendChild(el);
+                setTimeout(() => {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, 2500);
+            }
+
+            // ==================== INICIALIZAÇÃO ====================
+            function init() {
+                initMap();
+
+                // Carregar estado salvo
+                try {
+                    const saved = localStorage.getItem(LS_PREFIX + 'current_project');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        state.points = data.points || [];
+                        state.polygons = data.polygons || [];
+                        state.distanceMeasurements = data.distanceMeasurements || [];
+                        state.pointCounter = data.pointCounter || state.points.length;
+                        state.polyCounter = data.polyCounter || state.polygons.length;
+                        state.distCounter = data.distCounter || state.distanceMeasurements.length;
+                        state.projectName = data.projectName || DEFAULT_PROJECT_NAME;
+                        state.precisionFilter = data.precisionFilter || 10;
+                        state.measureMode = data.measureMode || 'all';
+                    }
+                } catch (e) {}
+
+                // Atualizar UI
+                setProjectName.value = state.projectName;
+                setPrecision.value = state.precisionFilter;
+                valPrecision.textContent = state.precisionFilter + 'm';
+                setMeasureMode.value = state.measureMode;
+                refreshAllPointsOnMap();
+                updateTablePanel();
+
+                // Tentar restaurar última posição para centralizar mapa
+                try {
+                    const lastPos = JSON.parse(localStorage.getItem(LS_PREFIX + 'last_position') || 'null');
+                    if (lastPos && lastPos.lat && lastPos.lng) {
+                        map.setView([lastPos.lat, lastPos.lng], 17);
+                    }
+                } catch (e) {}
+
+                // Event Listeners
+                btnStartGps.addEventListener('click', () => {
+                    if (state.gpsActive) stopGPS();
+                    else startGPS();
+                });
+                btnCollect.addEventListener('click', collectPoint);
+                btnFinishArea.addEventListener('click', finishArea);
+                btnMeasure.addEventListener('click', measureDistance);
+                btnClear.addEventListener('click', clearData);
+                btnOpenTable.addEventListener('click', () => openPanel(panelTable));
+                btnOpenSettings.addEventListener('click', () => openPanel(panelSettings));
+                btnExportOpen.addEventListener('click', () => openPanel(panelExport));
+                btnImportOpen.addEventListener('click', () => openPanel(panelImport));
+                btnProjectsOpen.addEventListener('click', () => openPanel(panelProjects));
+                btnToggleCenter.addEventListener('click', () => {
+                    state.centerOnGPS = !state.centerOnGPS;
+                    btnToggleCenter.classList.toggle('active-toggle', state.centerOnGPS);
+                    if (state.centerOnGPS && state.currentPosition) {
+                        map.setView([state.currentPosition.coords.latitude, state.currentPosition.coords
+                            .longitude
+                        ], map.getZoom());
+                    }
+                    toast(state.centerOnGPS ? 'Centralização ativada' : 'Centralização desativada', 'success');
+                });
+                btnLayers.addEventListener('click', () => {
+                    const layers = ['streets', 'satellite', 'topo'];
+                    const currentIdx = layers.indexOf(state.currentLayer);
+                    const next = layers[(currentIdx + 1) % layers.length];
+                    switchLayer(next);
+                });
+                overlayBackdrop.addEventListener('click', closeAllPanels);
+                document.getElementById('btn-close-table').addEventListener('click', closeAllPanels);
+                document.getElementById('btn-close-settings').addEventListener('click', closeAllPanels);
+                document.getElementById('btn-close-export').addEventListener('click', closeAllPanels);
+                document.getElementById('btn-close-import').addEventListener('click', closeAllPanels);
+                document.getElementById('btn-close-projects').addEventListener('click', closeAllPanels);
+
+                // Export buttons
+                document.querySelectorAll('.export-btn').forEach(btn => {
+                    btn.addEventListener('click', () => exportData(btn.dataset.format));
+                });
+
+                // Import
+                document.getElementById('btn-do-import').addEventListener('click', () => {
+                    const file = importFileInput.files[0];
+                    if (!file) {
+                        toast('Selecione um arquivo primeiro.', 'warning');
+                        return;
+                    }
+                    importFile(file);
+                });
+
+                // Settings
+                setPrecision.addEventListener('input', () => {
+                    state.precisionFilter = parseInt(setPrecision.value);
+                    valPrecision.textContent = state.precisionFilter + 'm';
+                    if (state.currentPosition) updateSignalDot(state.currentPosition.coords.accuracy);
+                });
+                setMeasureMode.addEventListener('change', () => {
+                    state.measureMode = setMeasureMode.value;
+                });
+                document.getElementById('btn-save-settings').addEventListener('click', () => {
+                    state.precisionFilter = parseInt(setPrecision.value);
+                    state.measureMode = setMeasureMode.value;
+                    const newName = setProjectName.value.trim();
+                    if (newName && newName !== state.projectName) {
+                        renameProject(newName);
+                    }
+                    autoSaveProject();
+                    closeAllPanels();
+                    toast('Configurações salvas!', 'success');
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeAllPanels();
+                    if (e.ctrlKey && e.key === 's') { e.preventDefault();
+                        autoSaveProject();
+                        toast('Projeto salvo.', 'success'); }
+                    if (e.key === 'c' && !e.ctrlKey && document.activeElement === document.body) collectPoint();
+                });
+
+                // Auto-salvar periodicamente
+                setInterval(() => {
+                    if (state.points.length > 0 || state.polygons.length > 0) {
+                        autoSaveProject();
+                    }
+                }, 30000); // a cada 30 segundos
+
+                // Registrar Service Worker para PWA
+                registerSW();
+
+                console.log('🌿 CampoGIS inicializado. Pronto para levantamento de campo!');
+                console.log('   Precisão configurada:', state.precisionFilter + 'm');
+                console.log('   Projeto:', state.projectName);
+                console.log('   Pontos carregados:', state.points.length);
+            }
+
+            function registerSW() {
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+            const CACHE_NAME = 'campogis-v2';
+            const ASSETS = [
+              './',
+              'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+              'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+              'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+              'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+              'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+            ];
+            self.addEventListener('install', e => {
+              e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS).catch(()=>{})));
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', e => {
+              e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));
+              self.clients.claim();
+            });
+            self.addEventListener('fetch', e => {
+              if(e.request.method !== 'GET') return;
+              e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request).then(resp => {
+                if(resp.ok){const clone=resp.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,clone));}
+                return resp;
+              }).catch(() => cached)));
+            });`;
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    navigator.serviceWorker.register(swUrl).then(() => {
+                        console.log('✅ Service Worker registrado - App funcionará offline!');
+                    }).catch(err => {
+                        console.warn('⚠️ Service Worker não registrado (pode ser bloqueio de blob URL):', err
+                            .message);
+                        // Fallback: tentar registrar sw.js externo
+                        navigator.serviceWorker.register('sw.js').catch(() => {});
+                    });
+                }
+            }
+
+            // ==================== INICIAR ====================
+            document.addEventListener('DOMContentLoaded', init);
+
+            // Expor estado para debug
+            window.campoGIS = { state, startGPS, stopGPS, collectPoint, finishArea, measureDistance, clearData,
+                exportData, importFile, loadProject, listProjects, autoSaveProject };
+        })();
+    </script>
+</body>
+</html>
